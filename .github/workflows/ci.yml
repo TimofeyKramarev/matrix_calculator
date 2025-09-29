@@ -1,0 +1,22 @@
+name: C++ CI
+
+on: [push, pull_request]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Install dependencies
+      run: sudo apt update && sudo apt install -y g++
+
+    - name: Build main application
+      run: g++ -std=c++17 src/main.cpp src/matrix.cpp -o matrix_calculator
+
+    - name: Build tests
+      run: g++ -std=c++17 src/test.cpp src/matrix.cpp -o test_runner
+
+    - name: Run tests
+      run: ./test_runner
